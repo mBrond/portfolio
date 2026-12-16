@@ -1,0 +1,58 @@
+# Fonte: README do perfil do GitHub. Complete o que faltar (prêmios, eventos, monitorias...).
+# type: formacao | trabalho | estagio | pesquisa | premio | competicao | evento | publicacao
+
+- type: trabalho
+  title: Developer
+  org: PET-Saúde Informação e Saúde Digital, UFSM
+  period: { start: 2025-12, end: null }
+  description: Software de saúde pública. Georreferenciamento de farmácias para retirada de medicamentos via agente conversacional (SBCAS 2026).
+  related_projects: [pet-saude-farmacias]
+
+- type: pesquisa
+  title: Researcher
+  org: GRECA, Grupo de Redes e Computação Aplicada, UFSM
+  period: { start: 2025-10, end: null }
+  description: IA generativa para tráfego de rede sintético em gêmeos digitais, experimentos em Mininet.
+  related_projects: [state-aware-traffic, greca-digital-twins]
+
+- type: trabalho
+  title: Developer
+  org: Ecotecnologias, UFSM
+  period: { start: 2022, end: 2025 }
+  description: Backend Python, integração com APIs da ANA e do INPE, MySQL, Power BI. Autor da biblioteca hidroaccess.
+  related_projects: [hidroaccess, accesshidroapi, inpe-downloader, hydrological-model, swat-db-configs, ecodownload]
+
+- type: estagio
+  title: QA intern
+  org: HardSoft
+  period: { start: 2022, end: 2022 }
+  description: ?
+
+- type: formacao
+  title: Bacharelado em Ciência da Computação
+  org: Universidade Federal de Santa Maria (UFSM)
+  period: { start: 2023, end: 2027 }   # previsão
+
+- type: formacao
+  title: Técnico em Informática para Internet
+  org: Colégio Técnico Industrial de Santa Maria (CTISM)
+  period: { start: 2020, end: 2022 }
+
+- type: publicacao
+  title: Georreferenciamento de Farmácias para Retirada de Medicamentos via Agente Conversacional
+  org: Simpósio Brasileiro de Computação Aplicada à Saúde (SBCAS)
+  period: { start: 2026, end: 2026 }
+  related_projects: [pet-saude-farmacias]
+
+- type: publicacao
+  title: "AccessHidroAPI: software for requesting data from the ANA Hidro Webservice"
+  org: Zenodo
+  period: { start: ?, end: ? }
+  links: { doi: "https://doi.org/10.5281/zenodo.14759294" }
+  related_projects: [accesshidroapi]
+
+- type: competicao
+  title: Code Race 2025
+  org: ?
+  period: { start: 2025, end: 2025 }
+  related_projects: [code-race-2025]

@@ -1,0 +1,23 @@
+# Metadados de um projeto. Campos com "?" são opcionais.
+slug: nome-do-projeto            # igual ao nome da pasta
+title: Nome legível do projeto
+one_liner: Uma frase sobre o que é e por que importa.
+
+source:
+  type: github                   # github | local | none
+  repo: mBrond/nome-do-repo      # se type = github
+  branch: main
+  include_paths: []              # ? ex.: [src/, README.md]; vazio = repo inteiro
+  exclude_paths: []              # ? ex.: [data/, docs/old/]
+
+context: disciplina              # disciplina | pessoal | pesquisa | trabalho | competicao | extensao
+course: ?                        # ? ex.: "Pesquisa e Ordenação de Dados (UFSM)"
+period: { start: 2025-03, end: 2025-06 }
+status: concluido                # concluido | em_andamento | pausado
+role: Autor principal            # seu papel, especialmente se foi em grupo
+team: []                         # ? colegas (só nomes que podem ser públicos)
+
+stack: [Python]                  # linguagens, frameworks, ferramentas
+topics: []                       # ex.: [visao-computacional, redes, algoritmos]
+highlight: false                 # true = aparece em destaque no site
+links: {}                        # ? demo, artigo, apresentação, vídeo
