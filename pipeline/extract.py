@@ -42,7 +42,10 @@ SKIP_DIRS = {
 SKIP_FILES = {
     "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "poetry.lock", "Pipfile.lock",
     "Cargo.lock", "composer.lock", "Gemfile.lock", "uv.lock", ".DS_Store", "Thumbs.db",
+    # boilerplate gerado por ferramentas: ruído na busca, não diz nada sobre o projeto
+    "gradlew", "gradlew.bat", "mvnw", "mvnw.cmd", "gradle-wrapper.properties",
 }
+BOILERPLATE_PREFIXES = ("license", "licence", "copying")  # texto de licença padrão
 
 SKIP_EXTENSIONS = {
     # imagens, mídia, fontes
@@ -64,7 +67,10 @@ SKIP_EXTENSIONS = {
     ".psd", ".ai", ".fig", ".sketch", ".xcf", ".asta", ".vsdx", ".drawio.png",
 }
 
-SECRET_FILE_NAMES = re.compile(r"^(\.env(\..*)?|id_rsa.*|id_ed25519.*|credentials.*\.json|.*secret.*\.json)$", re.I)
+SECRET_FILE_NAMES = re.compile(
+    r"^(\.env(\..*)?|id_rsa.*|id_ed25519.*|credentials?.*|credenciais.*|senhas?\..*|passwords?\..*|.*secret.*\.json)$",
+    re.I,
+)
 
 # Chave privada inteira: o arquivo é descartado.
 PRIVATE_KEY = re.compile(r"-----BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----")
@@ -125,6 +131,8 @@ def skip_reason(path: Path, rel: Path) -> str | None:
         return "possível segredo (nome)"
     if name in SKIP_FILES:
         return "lockfile/gerado"
+    if lower.startswith(BOILERPLATE_PREFIXES):
+        return "licença"
     if any(lower.endswith(ext) for ext in SKIP_EXTENSIONS):
         return f"extensão ignorada: {path.suffix.lower()}"
     if name.startswith(".") and name not in {".gitignore"}:
@@ -268,6 +276,11 @@ def extract_profile() -> list[dict]:
         if path.exists():
             text = path.read_text(encoding="utf-8").strip()
             text = re.sub(r"<!--.*?-->", "", text, flags=re.S).strip()  # tira notas de rascunho
+            text = re.sub(r"\n{3,}", "\n\n", text)
+            if lang == "markdown":
+                # Rascunhos com "?" no lugar da resposta: o LLM preencheria a lacuna inventando.
+                text = "\n".join(l for l in text.splitlines() if l.strip() not in {"?"} and not l.strip().startswith("? "))
+                text = re.sub(r"^#{2,6} [^\n]*\s*(?=^#{1,6} |\Z)", "", text, flags=re.M).strip()  # seção vazia
             if lang == "yaml":  # comentários de linha inteira também são notas internas
                 text = "\n".join(l for l in text.splitlines() if not l.lstrip().startswith("#")).strip()
             if text:
