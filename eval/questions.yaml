@@ -1,0 +1,61 @@
+# Perguntas de teste da recuperação.
+# expect: lista de alvos; a pergunta "acerta" se algum dos top-k chunks bate com ALGUM alvo.
+#   project: slug do inventário (null = perfil/timeline)
+#   path:    trecho do caminho do arquivo (opcional; sem ele, qualquer arquivo do projeto vale)
+# Dica: perguntas SEM o nome do projeto são as mais difíceis e as mais parecidas com um visitante real.
+
+# --- perfil ---
+- q: Onde o Miguel estuda?
+  expect: [{project: null, path: bio.md}, {project: null, path: timeline.yaml}]
+- q: Em que lugares ele já trabalhou?
+  expect: [{project: null, path: timeline.yaml}]
+- q: Qual é o LinkedIn dele?
+  expect: [{project: null, path: links.yaml}]
+
+# --- perguntas amplas, sem nome de projeto ---
+- q: Quais projetos ele fez com redes definidas por software em P4?
+  expect: [{project: static-nat-p4}]
+- q: Ele já fez algum compilador?
+  expect: [{project: homi-compiler}]
+- q: Tem algum projeto de visão computacional ou classificação de imagens?
+  expect: [{project: pokevision}]
+- q: Que projetos usam SNMP?
+  expect: [{project: network-autodiscovery}]
+- q: Ele já trabalhou com dados hidrológicos da ANA?
+  expect: [{project: hidroaccess}, {project: accesshidroapi}, {project: ecodownload}]
+- q: Algum projeto em Java para Android?
+  expect: [{project: bluetooth-motor-car}]
+- q: Ele tem experiência com C# e ASP.NET?
+  expect: [{project: household-expenses}]
+
+# --- perguntas técnicas, com nome de projeto ---
+- q: Como o hidroaccess obtém o token de autenticação da ANA?
+  expect: [{project: hidroaccess, path: access.py}]
+- q: Como funciona a função hash no projeto de busca por hash?
+  expect: [{project: hash-search, path: hash.c}]
+- q: Como o Hybrid Sorts combina bucket sort com quicksort?
+  expect: [{project: hybrid-sorts, path: BucketQuick}]
+- q: Como o switch P4 traduz os endereços no NAT estático?
+  expect: [{project: static-nat-p4, path: switch1.p4}]
+- q: Como o lexer do compilador Homi reconhece os tokens?
+  expect: [{project: homi-compiler, path: lexer.py}]
+- q: Como o State-Aware Traffic Generator usa o HMM-GMM?
+  expect: [{project: state-aware-traffic, path: hmm_gmm.py}]
+- q: Como o PokeVision gera o mapa de calor Grad-CAM?
+  expect: [{project: pokevision, path: gradcam.py}]
+- q: Como o Calendar Agendator extrai eventos dos e-mails com IA?
+  expect: [{project: calendar-agendator, path: event_extractor.py}]
+- q: Como o ecoDownload preenche os dados faltantes das estações?
+  expect: [{project: ecodownload, path: fillVoids.py}]
+- q: Como o downloader do INPE baixa os arquivos GRIB por FTP?
+  expect: [{project: inpe-downloader, path: ftpGrib.py}]
+
+# --- perguntas técnicas, sem nome de projeto ---
+- q: Onde tem uma implementação do algoritmo de Dijkstra?
+  expect: [{project: graph-analysis, path: Dijkstra}]
+- q: Onde ele implementou o algoritmo de Ford-Fulkerson ou Edmonds-Karp?
+  expect: [{project: graph-analysis}]
+- q: Algum projeto treina uma rede neural MLP para prever diabetes?
+  expect: [{project: diabetes-mlp}]
+- q: Como é feita a descoberta de dispositivos na rede via ARP?
+  expect: [{project: network-autodiscovery, path: scanner.py}]
