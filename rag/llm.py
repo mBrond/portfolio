@@ -42,7 +42,7 @@ class OllamaProvider:
         req = urllib.request.Request(
             self.url, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}
         )
-        with urllib.request.urlopen(req, timeout=600) as resp:
+        with urllib.request.urlopen(req, timeout=60) as resp:
             for line in resp:                      # o Ollama manda um JSON por linha
                 if not line.strip():
                     continue

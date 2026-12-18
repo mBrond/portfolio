@@ -107,7 +107,7 @@ def resolve_sources(text: str, chunks: list[Chunk]) -> tuple[list[Source], bool]
 
 def answer_stream(question: str, history: list[Message] | None = None,
                   k: int = K) -> tuple[list[Chunk], Iterator[str]]:
-    """Versão em streaming (a API vai usar esta). Devolve os chunks e um iterador de pedaços."""
+    """Versão em streaming. Devolve os chunks e um iterador de pedaços."""
     chunks = retrieve(question, k=k)
     messages = build_messages(question, chunks, history)
     return chunks, get_provider().generate(messages)
