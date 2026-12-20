@@ -88,7 +88,7 @@ def chat(req: ChatRequest, request: Request):
             yield sse("done", {"sources": [asdict(s) for s in sources], "cited": cited})
         except Exception as e:
             log.exception("falha no /chat")
-            yield sse("error", {"message": "Assistant not avaible right now"})
+            yield sse("error", {"message": "Assistente indisponível no momento. Tente de novo em instantes."})
 
 
     
