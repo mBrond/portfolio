@@ -7,47 +7,47 @@ excluded:
 
 projects:
   # --- Backend and Web ---
-  - { slug: sgis,                 title: "SGIS",                          section: backend_web, source: github, repo: IS-UFSM/SGIS, note: "Repo da organização IS-UFSM; você é o principal contribuidor" }
-  - { slug: sgis-google-signin,   title: "SGIS: Google sign-in",          section: backend_web, source: github, repo: elc1090/project3-2026b-Carlos-Velozo-mBrond, demo: "https://sgis-i7an.onrender.com/" }
-  - { slug: unifans,              title: "Unifans",                       section: backend_web, source: local,  repo: null, demo: "https://unifans.onrender.com/", note: "REPO PRIVADO: coloque o código em projects/unifans/code/ (sem .env e segredos)" }
-  - { slug: household-expenses,   title: "Household Expenses",            section: backend_web, source: github, repo: mBrond/household_expenses }
-  - { slug: calculadora-web,      title: "Calculadora Web",               section: backend_web, source: github, repo: mBrond/CalculadoraWeb }
-  - { slug: quadrinopolis,        title: "Quadrinópolis",                 section: backend_web, source: github, repo: mBrond/Quadrinopolis }
-  - { slug: guitar-flash-customs, title: "Guitar Flash Customs List",     section: backend_web, source: github, repo: mBrond/GuitarFlashCustomsList }
+  - { slug: sgis,                 title: "SGIS", one_liner: "Sistema web da Incubadora Social da UFSM que conduz a incubação de empreendimentos por etapas e trilhas de atividades.",                          section: backend_web, source: github, repo: IS-UFSM/SGIS, note: "Repo da organização IS-UFSM; você é o principal contribuidor" }
+  - { slug: sgis-google-signin,   title: "SGIS: Google sign-in", one_liner: "Continuação do SGIS que adiciona login federado com Google (OAuth 2.0 / OpenID Connect) e cadastro com aprovação.",          section: backend_web, source: github, repo: elc1090/project3-2026b-Carlos-Velozo-mBrond, demo: "https://sgis-i7an.onrender.com/" }
+  - { slug: unifans,              title: "Unifans", one_liner: "Sistema de gestão para atléticas universitárias, com login Google, pagamentos e identidade visual personalizável.",                       section: backend_web, source: local,  repo: null, demo: "https://unifans.onrender.com/", note: "REPO PRIVADO: coloque o código em projects/unifans/code/ (sem .env e segredos)" }
+  - { slug: household-expenses,   title: "Household Expenses", one_liner: "Painel financeiro compartilhado, com saldo por pessoa e histórico de transações, em .NET 8 e React.",            section: backend_web, source: github, repo: mBrond/household_expenses }
+  - { slug: calculadora-web,      title: "Calculadora Web", one_liner: "Calculadora web em Django com contas de usuário e histórico de operações.",               section: backend_web, source: github, repo: mBrond/CalculadoraWeb }
+  - { slug: quadrinopolis,        title: "Quadrinópolis", one_liner: "Aplicação em Next.js para catálogo, upload e avaliação de quadrinhos, feita em Engenharia de Software.",                 section: backend_web, source: github, repo: mBrond/Quadrinopolis }
+  - { slug: guitar-flash-customs, title: "Guitar Flash Customs List", one_liner: "Scraper assíncrono (aiohttp) que lista e organiza todas as músicas customizadas do Guitar Flash.",     section: backend_web, source: github, repo: mBrond/GuitarFlashCustomsList }
 
   # --- AI, Machine Learning and Data Science ---
-  - { slug: pokevision,           title: "PokeVision",                    section: ai_ml, source: github, repo: mBrond/PokeVision, note: "Você também tem pokevision/ e datasets em Documents/Autoditada; o repo público basta?" }
-  - { slug: clustering-health,    title: "Clustering: lifestyle and health profiles", section: ai_ml, source: github, repo: mBrond/clustering-diabetes }
-  - { slug: diabetes-mlp,         title: "Diabetes prediction with MLPs", section: ai_ml, source: github, repo: mBrond/machine_learning_activity }
-  - { slug: calendar-agendator,   title: "Calendar Agendator",            section: ai_ml, source: github, repo: mBrond/Calendar_Agendator, note: "Co-desenvolvido com DaviCMachado" }
-  - { slug: spam-detection,       title: "Spam Detection",                section: ai_ml, source: github, repo: mBrond/spam_detection }
-  - { slug: kaggle-titanic,       title: "Kaggle Titanic",                section: ai_ml, source: github, repo: mBrond/kaggle_titanic }
+  - { slug: pokevision,           title: "PokeVision", one_liner: "Pokédex que reconhece Pokémon da 1ª geração pela webcam, com detector YOLOv8 e classificador ResNet18.",                    section: ai_ml, source: github, repo: mBrond/PokeVision, note: "Você também tem pokevision/ e datasets em Documents/Autoditada; o repo público basta?" }
+  - { slug: clustering-health,    title: "Clustering: lifestyle and health profiles", one_liner: "Perfis de estilo de vida e saúde a partir do BRFSS 2015, comparando k-means e e-means.", section: ai_ml, source: github, repo: mBrond/clustering-diabetes }
+  - { slug: diabetes-mlp,         title: "Diabetes prediction with MLPs", one_liner: "Predição de diabetes com redes MLP sobre indicadores de saúde do BRFSS, com ajuste de hiperparâmetros no Optuna.", section: ai_ml, source: github, repo: mBrond/machine_learning_activity }
+  - { slug: calendar-agendator,   title: "Calendar Agendator", one_liner: "Lê e-mails, identifica compromissos com Gemini (LangChain) e cria os eventos no Google Calendar, orquestrado no Airflow.",            section: ai_ml, source: github, repo: mBrond/Calendar_Agendator, note: "Co-desenvolvido com DaviCMachado" }
+  - { slug: spam-detection,       title: "Spam Detection", one_liner: "Classificador de spam em mensagens de texto com PyTorch, do pré-processamento ao treino.",                section: ai_ml, source: github, repo: mBrond/spam_detection }
+  - { slug: kaggle-titanic,       title: "Kaggle Titanic", one_liner: "Previsão de sobreviventes do Titanic, competição do Kaggle, com rede neural em PyTorch.",                section: ai_ml, source: github, repo: mBrond/kaggle_titanic }
 
   # --- Computer Networks ---
-  - { slug: state-aware-traffic,  title: "State-Aware Traffic Generator", section: networks, source: github, repo: mBrond/state_aware_traffic_generator }
-  - { slug: network-autodiscovery,title: "Network Autodiscovery",         section: networks, source: github, repo: mBrond/network_autodiscovery }
-  - { slug: static-nat-p4,        title: "Static NAT in P4",              section: networks, source: github, repo: mBrond/static_nat }
-  - { slug: link-control,         title: "Link Control",                  section: networks, source: github, repo: mBrond/LinkControl }
+  - { slug: state-aware-traffic,  title: "State-Aware Traffic Generator", one_liner: "Implementação do gerador de tráfego HMM-GMM + MDN de Koktas e Rost (PIMRC 2025) para gêmeos digitais de rede.", section: networks, source: github, repo: mBrond/state_aware_traffic_generator }
+  - { slug: network-autodiscovery,title: "Network Autodiscovery", one_liner: "Gerente e agente SNMPv2c, com MIB própria, para consultar e configurar um scanner de rede baseado em ARP.",         section: networks, source: github, repo: mBrond/network_autodiscovery }
+  - { slug: static-nat-p4,        title: "Static NAT in P4", one_liner: "NAT estático 1:1 no plano de dados programável, em P4_16 com o switch BMv2.",              section: networks, source: github, repo: mBrond/static_nat }
+  - { slug: link-control,         title: "Link Control", one_liner: "Simulação de camada de enlace em Java: quadros com endereços, número de sequência e CRC trocados por sockets.",                  section: networks, source: github, repo: mBrond/LinkControl }
 
   # --- Research Software: Hydrology and Environmental Data ---
-  - { slug: hidroaccess,          title: "hidroaccess",                   section: hydrology, source: github, repo: mBrond/hidroaccess, links: { pypi: "https://pypi.org/project/hidroaccess/" } }
-  - { slug: accesshidroapi,       title: "AccessHidroAPI",                section: hydrology, source: github, repo: mBrond/AccessHidroAPI, links: { doi: "https://doi.org/10.5281/zenodo.14759294" } }
-  - { slug: inpe-downloader,      title: "INPE dataserver downloader",    section: hydrology, source: github, repo: mBrond/fptINPE }
-  - { slug: hydrological-model,   title: "Hydrological Model (update)",   section: hydrology, source: github, repo: mBrond/mheBrondani }
-  - { slug: swat-db-configs,      title: "SWAT DB Configs",               section: hydrology, source: github, repo: mBrond/swatDbConfigs }
-  - { slug: ecodownload,          title: "ecoDownload",                   section: hydrology, source: github, repo: mBrond/ecoDownload }
+  - { slug: hidroaccess,          title: "hidroaccess", one_liner: "Biblioteca Python, publicada no PyPI, que automatiza o acesso aos dados hidrológicos da API da ANA.",                   section: hydrology, source: github, repo: mBrond/hidroaccess, links: { pypi: "https://pypi.org/project/hidroaccess/" } }
+  - { slug: accesshidroapi,       title: "AccessHidroAPI", one_liner: "Software em Python para registrar credenciais, gerenciar estações e baixar dados do Hidro Webservice da ANA.",                section: hydrology, source: github, repo: mBrond/AccessHidroAPI, links: { doi: "https://doi.org/10.5281/zenodo.14759294" } }
+  - { slug: inpe-downloader,      title: "INPE dataserver downloader", one_liner: "Script que baixa em lote, por período, as saídas dos modelos do dataserver do CPTEC/INPE.",    section: hydrology, source: github, repo: mBrond/fptINPE }
+  - { slug: hydrological-model,   title: "Hydrological Model (update)", one_liner: "Atualização de um modelo hidrológico em Python com interface gráfica e operações como Puls, Muskingum-Cunge e hidrogramas.",   section: hydrology, source: github, repo: mBrond/mheBrondani }
+  - { slug: swat-db-configs,      title: "SWAT DB Configs", one_liner: "Converte o Harmonized World Soil Database (.mdb) para SQLite e consulta solos por MU_GLOBAL para uso no SWAT.",               section: hydrology, source: github, repo: mBrond/swatDbConfigs }
+  - { slug: ecodownload,          title: "ecoDownload", one_liner: "Baixa séries de vazão e precipitação, preenche falhas e organiza os dados em MySQL e CSV.",                   section: hydrology, source: github, repo: mBrond/ecoDownload }
 
   # --- Compilers, Algorithms and Systems ---
-  - { slug: homi-compiler,        title: "Homi: Home Assistant Automations Compiler", section: compilers_algorithms, source: github, repo: mBrond/automations_compiler }
-  - { slug: graph-analysis,       title: "Graph Analysis",                section: compilers_algorithms, source: github, repo: mBrond/graph-analysis }
-  - { slug: hybrid-sorts,         title: "Hybrid Sorts",                  section: compilers_algorithms, source: github, repo: mBrond/hybridSorts, team: ["Lucas Paire"] }
-  - { slug: hash-search,          title: "Hash Search",                   section: compilers_algorithms, source: github, repo: mBrond/buscaHash, team: ["Lucas Paire"] }
-  - { slug: programming-paradigms,title: "Programming Paradigms I / II",  section: compilers_algorithms, source: github, repos: [mBrond/paradigmas-trab1, mBrond/paradigmas-trab], note: "Um projeto, dois repos" }
+  - { slug: homi-compiler,        title: "Homi: Home Assistant Automations Compiler", one_liner: "Compilador de uma linguagem em português para automações do Home Assistant, com gramática própria.", section: compilers_algorithms, source: github, repo: mBrond/automations_compiler }
+  - { slug: graph-analysis,       title: "Graph Analysis", one_liner: "Algoritmos gulosos e de programação dinâmica em grafos: Dijkstra, Bellman-Ford, Ford-Fulkerson e Edmonds-Karp.",                section: compilers_algorithms, source: github, repo: mBrond/graph-analysis }
+  - { slug: hybrid-sorts,         title: "Hybrid Sorts", one_liner: "Ordenações híbridas em C (Bubble + Merge e Bucket + Quick) com comparação de desempenho.",                  section: compilers_algorithms, source: github, repo: mBrond/hybridSorts, team: ["Lucas Paire"] }
+  - { slug: hash-search,          title: "Hash Search", one_liner: "Indexação e busca com tabela hash em C sobre um grande arquivo CSV de empresas.",                   section: compilers_algorithms, source: github, repo: mBrond/buscaHash, team: ["Lucas Paire"] }
+  - { slug: programming-paradigms,title: "Programming Paradigms I / II", one_liner: "Sistema de academia (alunos, treinos e planos) em Java orientado a objetos, depois ligado a um banco de dados.",  section: compilers_algorithms, source: github, repos: [mBrond/paradigmas-trab1, mBrond/paradigmas-trab], note: "Um projeto, dois repos" }
 
   # --- Hackathons and Hardware ---
-  #- { slug: code-race-2025,       title: "Code Race 2025: 17-PHPtaproibido", section: hackathons_hardware, source: github, repo: mBrond/17-PHPtaproibido }
-  - { slug: bluetooth-motor-car,  title: "Bluetooth Motor Car",           section: hackathons_hardware, source: github, repo: mBrond/motorBluetooth }
+  #- { slug: code-race-2025,       title: "Code Race 2025: 17-PHPtaproibido", one_liner: "Projeto feito em equipe na maratona de programação Code Race 2025.", section: hackathons_hardware, source: github, repo: mBrond/17-PHPtaproibido }
+  - { slug: bluetooth-motor-car,  title: "Bluetooth Motor Car", one_liner: "Carrinho com motor controlado por um app Android via Bluetooth.",           section: hackathons_hardware, source: github, repo: mBrond/motorBluetooth }
 
   # --- Fora do README, mas aparecem na experiência / publicações ---
-  #- { slug: pet-saude-farmacias,  title: "Georreferenciamento de Farmácias (PET-Saúde, SBCAS 2026)", section: research, source: "?", note: "Entra? Tem código que possa ir em code/, ou só o resumo do artigo?" }
-  #- { slug: greca-digital-twins,  title: "Tráfego sintético para gêmeos digitais (GRECA)", section: research, source: "?", note: "Separado do State-Aware Traffic Generator ou é o mesmo trabalho?" }
+  #- { slug: pet-saude-farmacias,  title: "Georreferenciamento de Farmácias (PET-Saúde, SBCAS 2026)", one_liner: "Georreferenciamento de farmácias para retirada de medicamentos via agente conversacional (PET-Saúde, SBCAS 2026).", section: research, source: "?", note: "Entra? Tem código que possa ir em code/, ou só o resumo do artigo?" }
+  #- { slug: greca-digital-twins,  title: "Tráfego sintético para gêmeos digitais (GRECA)", one_liner: "IA generativa para tráfego de rede sintético em gêmeos digitais, com experimentos no Mininet.", section: research, source: "?", note: "Separado do State-Aware Traffic Generator ou é o mesmo trabalho?" }
