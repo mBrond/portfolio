@@ -8,7 +8,7 @@ import { Content as Bio } from "../../../rag-data/profile/bio.md";
     <Bio />
   </div>
   <figure class="photo">
-    <div class="frame" aria-label="Foto do Miguel">foto</div>
+    <img class="frame" src="/foto.jpg" width="450" height="600" alt="Foto de Miguel Brondani" />
     <figcaption class="label">Fig. 1 — o autor</figcaption>
   </figure>
 </section>
@@ -56,12 +56,10 @@ import { Content as Bio } from "../../../rag-data/profile/bio.md";
     width: 150px;
     aspect-ratio: 3 / 4;
     border: 1px solid var(--ink);
+    height: auto;
     border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    color: var(--ink-soft);
+    object-fit: cover;
+    display: block;
   }
   figcaption { margin-top: 10px; }
   /* Tablet e celular: a coluna central fica estreita, então a foto vai para cima do texto. */
