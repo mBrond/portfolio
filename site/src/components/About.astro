@@ -1,0 +1,31 @@
+---
+// No passo de dados, o texto vem de rag-data/profile/bio.md.
+---
+
+<section class="about">
+  <div class="text">
+    <h2>Sobre mim</h2>
+    <p>Texto da bio aqui.</p>
+  </div>
+  <div class="photo" aria-label="Foto do Miguel">foto</div>
+</section>
+
+<style>
+  .about {
+    grid-area: about;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+  .text {
+    flex: 1;
+  }
+  .photo {
+    width: 160px;
+    aspect-ratio: 3 / 4;
+    border: 1px solid;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+  }
+</style>

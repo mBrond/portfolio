@@ -1,0 +1,38 @@
+---
+// Por enquanto os links estão fixos. No passo de dados eles vão vir de rag-data/profile/links.yaml.
+const links = [
+  { label: "GitHub", href: "https://github.com/mBrond" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/miguel-brondani-198191226/" },
+  { label: "Lattes", href: "http://lattes.cnpq.br/2430269782747720" },
+];
+---
+
+<header class="header">
+  <nav class="links" aria-label="Redes">
+    {links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
+  </nav>
+  <div class="title">
+    <h1>Miguel Brondani</h1>
+    <p>software developer</p>
+  </div>
+</header>
+
+<style>
+  .header {
+    grid-area: header;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .links {
+    display: flex;
+    gap: 12px;
+  }
+  .title {
+    text-align: center;
+    flex: 1;
+  }
+  h1, p {
+    margin: 0;
+  }
+</style>

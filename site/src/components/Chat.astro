@@ -1,0 +1,37 @@
+---
+// Só a estrutura. No passo do chat, um <script> aqui vai chamar o POST /chat da API.
+---
+
+<aside class="chat" aria-label="Chat sobre os projetos">
+  <h2>Faça uma pergunta</h2>
+  <div class="messages" aria-live="polite">
+    <p class="msg bot">Olá! Pergunte algo sobre os projetos do Miguel.</p>
+  </div>
+  <form class="ask">
+    <input name="question" type="text" placeholder="Ex.: ele já fez algum compilador?" maxlength="500" required />
+    <button type="submit">Enviar</button>
+  </form>
+</aside>
+
+<style>
+  .chat {
+    grid-area: chat;
+    align-self: start;
+    position: sticky;
+    top: 24px;
+    height: calc(100vh - 48px);
+    display: flex;
+    flex-direction: column;
+  }
+  .messages {
+    flex: 1;
+    overflow-y: auto; /* só as mensagens rolam; o campo fica sempre embaixo */
+  }
+  .ask {
+    display: flex;
+    gap: 8px;
+  }
+  .ask input {
+    flex: 1;
+  }
+</style>

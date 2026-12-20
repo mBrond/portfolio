@@ -1,0 +1,49 @@
+---
+import Header from "../components/Header.astro";
+import About from "../components/About.astro";
+import Chat from "../components/Chat.astro";
+import ProjectIndex from "../components/ProjectIndex.astro";
+import ProjectList from "../components/ProjectList.astro";
+---
+
+<html lang="pt-BR">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Miguel Brondani</title>
+	</head>
+	<body>
+		<div class="layout">
+			<Header />
+			<ProjectIndex />
+			<About />
+			<ProjectList />
+			<Chat />
+		</div>
+	</body>
+
+	<style is:global>
+		body {
+			margin: 0;
+			padding: 24px;
+			font-family: system-ui, sans-serif;
+		}
+		.layout {
+			display: grid;
+			grid-template-columns: 200px 1fr 380px;
+			grid-template-areas:
+				"header header   header"
+				"index  about    chat"
+				"index  projects chat";
+			gap: 24px;
+		}
+		/* Bordas provisórias para enxergar as áreas. Saem na etapa de identidade visual. */
+		.layout > * {
+			border: 1px dashed;
+			padding: 12px;
+		}
+	</style>
+</html>

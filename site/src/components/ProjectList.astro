@@ -1,0 +1,29 @@
+---
+// No passo de dados, a lista vem de rag-data/inventory.yaml + projects/<slug>/.
+const projetos = [
+  { slug: "projeto-1", titulo: "Projeto 1", descricao: "Breve descrição.", link: "#" },
+  { slug: "projeto-2", titulo: "Projeto 2", descricao: "Breve descrição.", link: "#" },
+];
+---
+
+<section class="projects">
+  <h2>Projetos</h2>
+  {projetos.map((p) => (
+    <article id={p.slug} class="project">
+      <h3>{p.titulo}</h3>
+      <p>{p.descricao}</p>
+      <a href={p.link}>Ver no GitHub</a>
+    </article>
+  ))}
+</section>
+
+<style>
+  .projects {
+    grid-area: projects;
+  }
+  .project {
+    padding: 12px 0;
+    border-top: 1px solid;
+    scroll-margin-top: 24px; /* ao clicar no índice, não cola no topo da tela */
+  }
+</style>

@@ -1,0 +1,29 @@
+---
+// No passo de dados, as categorias e projetos vêm de rag-data/inventory.yaml.
+// Cada link aponta para o id da seção correspondente em ProjectList (ex.: #hidroaccess).
+const categorias = [
+  { nome: "Categoria A", projetos: [{ slug: "projeto-1", titulo: "Projeto 1" }] },
+  { nome: "Categoria B", projetos: [{ slug: "projeto-2", titulo: "Projeto 2" }] },
+];
+---
+
+<nav class="project-index" aria-label="Índice de projetos">
+  <h2>Índice</h2>
+  {categorias.map((c) => (
+    <div>
+      <h3>{c.nome}</h3>
+      <ul>
+        {c.projetos.map((p) => <li><a href={`#${p.slug}`}>{p.titulo}</a></li>)}
+      </ul>
+    </div>
+  ))}
+</nav>
+
+<style>
+  .project-index {
+    grid-area: index;
+    align-self: start;
+    position: sticky; /* acompanha a rolagem, como no esboço */
+    top: 24px;
+  }
+</style>

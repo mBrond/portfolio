@@ -5,3 +5,4 @@ venv/
 # código privado (ex.: Unifans): usado pelo RAG, mas fora do git
 rag-data/projects/*/code/*
 !rag-data/projects/_template/code/.gitkeep
+.vscode
