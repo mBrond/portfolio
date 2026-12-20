@@ -1,29 +1,158 @@
 ---
-// No passo de dados, as categorias e projetos vêm de rag-data/inventory.yaml.
-// Cada link aponta para o id da seção correspondente em ProjectList (ex.: #hidroaccess).
-const categorias = [
-  { nome: "Categoria A", projetos: [{ slug: "projeto-1", titulo: "Projeto 1" }] },
-  { nome: "Categoria B", projetos: [{ slug: "projeto-2", titulo: "Projeto 2" }] },
-];
+import { getSections } from "../lib/projects";
+
+const sections = await getSections();
 ---
 
-<nav class="project-index" aria-label="Índice de projetos">
-  <h2>Índice</h2>
-  {categorias.map((c) => (
-    <div>
-      <h3>{c.nome}</h3>
-      <ul>
-        {c.projetos.map((p) => <li><a href={`#${p.slug}`}>{p.titulo}</a></li>)}
-      </ul>
+<!-- Em tela larga: coluna fixa à esquerda. Em tablet/celular: gaveta aberta pelo botão ☰. -->
+<div class="index-wrap">
+  <button class="index-toggle" type="button" aria-expanded="false" aria-controls="sumario">
+    <span aria-hidden="true">☰</span> Sumário
+  </button>
+
+  <nav class="project-index" id="sumario" aria-label="Sumário">
+    <div class="top">
+      <p class="label">Sumário</p>
+      <button class="index-close" type="button" aria-label="Fechar sumário">Fechar ×</button>
     </div>
-  ))}
-</nav>
+    <ol>
+      <li><a href="#sobre"><span class="num">1</span>Sobre mim</a></li>
+      <li>
+        <a href="#projetos"><span class="num">2</span>Projetos</a>
+        <ol>
+          {sections.map((s, i) => (
+            <li>
+              <a href={`#secao-${s.key}`} class="section"><span class="num">2.{i + 1}</span>{s.name}</a>
+              <ul>
+                {s.projects.map((p) => <li><a href={`#${p.id}`}>{p.data.title}</a></li>)}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </li>
+    </ol>
+  </nav>
+</div>
 
 <style>
-  .project-index {
+  .index-wrap {
     grid-area: index;
-    align-self: start;
+    align-self: stretch; /* ocupa a altura toda da grade, senão o sticky não tem por onde andar */
+  }
+  .project-index {
     position: sticky; /* acompanha a rolagem, como no esboço */
-    top: 24px;
+    top: 32px;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto; /* 32 projetos não cabem numa tela: o sumário rola sozinho */
+    font-size: 0.85rem;
+    line-height: 1.4;
+    padding-right: 8px;
+    scrollbar-width: thin;
+  }
+  .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .label { margin: 0 0 14px; }
+  .index-toggle, .index-close { display: none; }
+  ol, ul { list-style: none; margin: 0; padding: 0; }
+  a { text-decoration: none; display: block; }
+  a:hover { color: var(--accent); }
+  li { margin-bottom: 4px; }
+  ol ol { margin-top: 10px; }
+  .section {
+    display: flex;
+    font-weight: 500;
+    margin-top: 10px;
+  }
+  .section .num { flex: none; min-width: 2.6em; }
+  ul {
+    padding-left: 2.6em;
+    margin-top: 4px;
+    color: var(--ink-soft);
+    font-size: 0.95em;
+  }
+  ul li { margin-bottom: 2px; }
+
+  /* Tablet e celular: botão fixo no canto e o sumário vira gaveta lateral. */
+  @media (max-width: 1100px) {
+    .index-wrap { display: contents; }
+    .index-toggle, .index-close {
+      all: unset;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    /* Barra fina fixa no topo: o conteúdo rola por baixo dela, sem nada sobreposto. */
+    .index-toggle {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 20;
+      padding: 13px 20px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+    }
+    .index-close { display: block; color: var(--accent); }
+    .index-toggle:focus-visible, .index-close:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .project-index {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 40;
+      width: min(86vw, 340px);
+      max-height: none;
+      padding: 22px 22px 40px;
+      background: var(--paper);
+      border-right: 1px solid var(--ink);
+      font-size: 0.95rem;
+      transform: translateX(-100%);
+      visibility: hidden;
+      transition: transform 0.25s ease, visibility 0s 0.25s;
+    }
+    .project-index.open {
+      transform: none;
+      visibility: visible;
+      transition: transform 0.25s ease;
+      box-shadow: 0 0 0 100vmax rgb(31 28 24 / 0.35); /* escurece o resto da página */
+    }
+    /* Alvos de toque maiores. */
+    li { margin-bottom: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .project-index, .project-index.open { transition: none; }
   }
 </style>
+
+<script>
+  const nav = document.getElementById("sumario")!;
+  const toggle = document.querySelector<HTMLButtonElement>(".index-toggle")!;
+  const close = nav.querySelector<HTMLButtonElement>(".index-close")!;
+
+  function setOpen(open: boolean) {
+    nav.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    document.documentElement.style.overflow = open ? "hidden" : "";
+    if (open) close.focus({ focusVisible: false } as FocusOptions); // foco vai para a gaveta (teclado/leitor de tela)
+  }
+
+  toggle.addEventListener("click", () => setOpen(true));
+  close.addEventListener("click", () => {
+    setOpen(false);
+    toggle.focus();
+  });
+  // Escolheu um item: fecha a gaveta e deixa o link rolar até a seção.
+  nav.addEventListener("click", (e) => {
+    if ((e.target as HTMLElement).closest("a") && nav.classList.contains("open")) setOpen(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("open")) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  // Clique no fundo escurecido (fora da gaveta) também fecha.
+  document.addEventListener("click", (e) => {
+    if (!nav.classList.contains("open")) return;
+    const t = e.target as Node;
+    if (!nav.contains(t) && !toggle.contains(t)) setOpen(false);
+  });
+</script>

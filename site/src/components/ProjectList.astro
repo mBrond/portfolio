@@ -1,29 +1,122 @@
 ---
-// No passo de dados, a lista vem de rag-data/inventory.yaml + projects/<slug>/.
-const projetos = [
-  { slug: "projeto-1", titulo: "Projeto 1", descricao: "Breve descrição.", link: "#" },
-  { slug: "projeto-2", titulo: "Projeto 2", descricao: "Breve descrição.", link: "#" },
-];
+import { getCollection, render } from "astro:content";
+import { getSections, repoLinks } from "../lib/projects";
+
+const sections = await getSections();
+
+// Resumos já renderizados, por slug. Projetos sem summary.md simplesmente não têm "Saiba mais".
+const summaries = new Map();
+for (const s of await getCollection("summaries")) {
+  summaries.set(s.id, (await render(s)).Content);
+}
 ---
 
-<section class="projects">
-  <h2>Projetos</h2>
-  {projetos.map((p) => (
-    <article id={p.slug} class="project">
-      <h3>{p.titulo}</h3>
-      <p>{p.descricao}</p>
-      <a href={p.link}>Ver no GitHub</a>
-    </article>
+<section class="projects" id="projetos">
+  <h2><span class="num">2</span>Projetos</h2>
+  {sections.map((s, i) => (
+    <section id={`secao-${s.key}`} class="group">
+      <h3><span class="num">2.{i + 1}</span>{s.name}</h3>
+      {s.projects.map((p) => {
+        const Summary = summaries.get(p.id);
+        const links = [
+          ...repoLinks(p),
+          ...(p.data.demo ? [{ label: "Demo", href: p.data.demo }] : []),
+          ...Object.entries(p.data.links ?? {}).map(([k, v]) => ({ label: k.toUpperCase(), href: v })),
+        ];
+        return (
+          <article id={p.id} class="project">
+            <h4>{p.data.title}</h4>
+            {p.data.one_liner && <p class="desc">{p.data.one_liner}</p>}
+            {links.length > 0 && (
+              <p class="links">
+                {links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label} ↗</a>)}
+              </p>
+            )}
+            {Summary && (
+              <details>
+                <summary>Saiba mais</summary>
+                <div class="summary"><Summary /></div>
+              </details>
+            )}
+          </article>
+        );
+      })}
+    </section>
   ))}
 </section>
 
 <style>
   .projects {
     grid-area: projects;
+    max-width: var(--measure);
+  }
+  h2 {
+    font-size: 1.6rem;
+    margin: 0 0 8px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+  }
+  h2 .num { vertical-align: 0.15em; }
+  .group {
+    margin-top: 36px;
+    scroll-margin-top: 32px;
+  }
+  h3 {
+    font-size: 1.15rem;
+    margin: 0 0 6px;
   }
   .project {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 24px;
+    align-items: baseline;
     padding: 12px 0;
-    border-top: 1px solid;
-    scroll-margin-top: 24px; /* ao clicar no índice, não cola no topo da tela */
+    border-bottom: 1px solid var(--rule);
+    scroll-margin-top: 32px; /* ao clicar no sumário, não cola no topo da tela */
+  }
+  .project:target h4 { color: var(--accent); }
+  h4 {
+    font-size: 1.05rem;
+    margin: 0;
+  }
+  .desc {
+    grid-column: 1 / -1;
+    margin: 4px 0 0;
+    color: var(--ink-soft);
+  }
+  .links {
+    grid-row: 1;
+    grid-column: 2;
+    display: flex;
+    gap: 14px;
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+  .links a { text-decoration: none; color: var(--ink-soft); }
+  .links a:hover { color: var(--accent); }
+  details { grid-column: 1 / -1; margin-top: 6px; }
+  summary {
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "+ "; }
+  details[open] summary::before { content: "− "; }
+  .summary {
+    margin-top: 10px;
+    padding-left: 16px;
+    border-left: 1px solid var(--rule);
+    font-size: 0.95rem;
+  }
+  .summary :global(h1), .summary :global(h2) { font-size: 1rem; }
+  @media (max-width: 760px) {
+    .project { grid-template-columns: 1fr; }
+    .links { grid-row: auto; grid-column: 1; margin-top: 4px; flex-wrap: wrap; }
+    .summary { padding-left: 12px; }
   }
 </style>

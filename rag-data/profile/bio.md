@@ -9,9 +9,3 @@ com foco em desenvolvimento backend com Python: Django, FastAPI e Flask, APIs RE
 A maior parte do que construo é software de que outras pessoas dependem: ferramentas de pesquisa, pipelines
 de dados e sistemas web usados dentro da universidade. Hoje isso significa software de saúde pública no
 PET-Saúde e modelos generativos para tráfego de rede no GRECA.
-
-## O que estou buscando
-?
-
-## Fora do código
-? (opcional: interesses, hobbies que você queira que apareçam)

@@ -1,37 +1,418 @@
 ---
-// Só a estrutura. No passo do chat, um <script> aqui vai chamar o POST /chat da API.
+// Endereço da API. Em desenvolvimento é o uvicorn local; em produção, defina PUBLIC_API_URL
+// (ex.: num arquivo site/.env) com o endereço do servidor.
+const apiUrl = import.meta.env.PUBLIC_API_URL ?? "http://localhost:8000";
+
+const sugestoes = [
+  "Quais projetos ele fez com IA?",
+  "Ele já fez algum compilador?",
+  "Onde ele trabalha hoje?",
+];
 ---
 
-<aside class="chat" aria-label="Chat sobre os projetos">
-  <h2>Faça uma pergunta</h2>
-  <div class="messages" aria-live="polite">
-    <p class="msg bot">Olá! Pergunte algo sobre os projetos do Miguel.</p>
+<aside class="chat" aria-label="Chat sobre os projetos" data-api={apiUrl}>
+  <div class="head">
+    <p class="tag"><span class="dot" aria-hidden="true"></span>Assistente · IA</p>
+    <h2>Faça uma pergunta</h2>
+    <button class="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-body">
+      <span class="when-closed">Abrir ↑</span><span class="when-open">Fechar ×</span>
+    </button>
+    <p class="intro">Respostas geradas a partir do código e dos textos dos projetos, sempre com as fontes.</p>
   </div>
-  <form class="ask">
-    <input name="question" type="text" placeholder="Ex.: ele já fez algum compilador?" maxlength="500" required />
-    <button type="submit">Enviar</button>
-  </form>
+  <div class="body" id="chat-body">
+    <div class="messages" aria-live="polite"></div>
+    <div class="suggestions">
+      {sugestoes.map((s) => <button type="button" class="suggestion">{s}</button>)}
+    </div>
+    <form class="ask">
+      <input name="question" type="text" placeholder="Ex.: ele já fez algum compilador?" maxlength="500" required autocomplete="off" aria-label="Pergunta" />
+      <button type="submit">Enviar</button>
+    </form>
+  </div>
 </aside>
 
 <style>
+  /* Ficha destacada do resto da página: cabeçalho em tinta escura, corpo em papel mais claro.
+     É a única parte "viva" do site, então é a única com moldura. */
   .chat {
     grid-area: chat;
-    align-self: start;
     position: sticky;
-    top: 24px;
-    height: calc(100vh - 48px);
+    top: 32px;
+    max-height: calc(100vh - 64px); /* cresce com a conversa até a altura da tela */
     display: flex;
     flex-direction: column;
+    background: var(--card);
+    border: 1px solid var(--ink);
+  }
+  .head {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 18px 20px 16px;
+  }
+  .tag {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #cfc6b4;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-light);
+  }
+  h2 {
+    font-size: 1.45rem;
+    margin: 8px 0 6px;
+  }
+  .intro {
+    margin: 0;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: #cfc6b4;
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 16px 20px 20px;
   }
   .messages {
-    flex: 1;
+    flex: 0 1 auto;
+    min-height: 0;
     overflow-y: auto; /* só as mensagens rolam; o campo fica sempre embaixo */
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    scrollbar-width: thin;
   }
+  .messages:empty { display: none; }
+  /* As mensagens são criadas pelo script, então o estilo precisa ser :global. */
+  .messages :global(.msg) {
+    margin: 0;
+    white-space: pre-wrap;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+  /* Pergunta do visitante: à direita, em mono, com fio de destaque. */
+  .messages :global(.user) {
+    align-self: flex-end;
+    max-width: 85%;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    padding: 6px 10px;
+    border-right: 2px solid var(--accent);
+    background: var(--paper);
+  }
+  /* [1], [2] viram chamadas de nota, como num artigo. */
+  .messages :global(.bot a) {
+    font-family: var(--mono);
+    font-size: 0.7em;
+    vertical-align: super;
+    line-height: 0;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .messages :global(.error) {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .messages :global(.sources) {
+    list-style: none;
+    margin: -4px 0 0;
+    padding: 8px 0 0;
+    border-top: 1px dotted var(--rule);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    word-break: break-word;
+  }
+  .suggestions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 0 0 14px;
+  }
+  .suggestions[hidden] { display: none; } /* sem isso o display: flex ganha do atributo hidden */
+  .messages:not(:empty) + .suggestions { margin-top: 14px; }
+  .suggestion {
+    all: unset;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+  .suggestion::before { content: "→ "; font-style: normal; color: var(--accent); }
+  .suggestion:hover { color: var(--ink); }
+  .suggestion:focus-visible { outline: 2px solid var(--accent); }
   .ask {
     display: flex;
-    gap: 8px;
+    margin-top: 14px;
+    border: 1px solid var(--ink);
+    background: var(--paper);
   }
+  .suggestions:not([hidden]) + .ask { margin-top: 0; }
   .ask input {
     flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 0.92rem;
+    color: inherit;
+    padding: 9px 12px;
+  }
+  .ask input:focus { outline: none; }
+  .ask input::placeholder { color: var(--ink-soft); opacity: 0.7; font-style: italic; }
+  .ask button {
+    all: unset;
+    cursor: pointer;
+    padding: 0 14px;
+    background: var(--accent);
+    color: var(--paper);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .ask button:hover { background: var(--ink); }
+  .ask button:disabled { background: var(--rule); cursor: default; }
+  .ask:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .head { position: relative; }
+  .chat-toggle { display: none; }
+
+  /* Celular: barra fixa embaixo com só o cabeçalho; tocando nela, abre em tela cheia. */
+  @media (max-width: 760px) {
+    .chat {
+      position: fixed;
+      inset: auto 0 0 0;
+      top: auto;
+      z-index: 30;
+      max-height: none;
+      border: 0;
+      border-top: 1px solid var(--ink);
+    }
+    .head { padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); }
+    .head h2 { font-size: 1.1rem; margin: 2px 0 0; }
+    .intro, .body { display: none; }
+    .chat-toggle {
+      all: unset;
+      display: block;
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      text-align: right;
+      padding: 0 18px;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      /* o texto fica alinhado ao título; o botão em si cobre a barra inteira (alvo de toque grande) */
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .chat-toggle:focus-visible { outline: 2px solid var(--accent-light); outline-offset: -4px; }
+    .when-open { display: none; }
+
+    /* Aberto: ocupa a tela toda. */
+    .chat.open {
+      inset: 0;
+      height: 100dvh;
+    }
+    .chat.open .head { padding-bottom: 14px; }
+    .chat.open .chat-toggle { inset: 0 0 auto auto; height: 52px; }
+    .chat.open .when-open { display: inline; }
+    .chat.open .when-closed { display: none; }
+    .chat.open .intro { display: block; margin-top: 4px; }
+    .chat.open .body {
+      display: flex;
+      flex: 1;
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+    .chat.open .messages { flex: 1; }
+    .ask input { font-size: 16px; } /* abaixo de 16px o iPhone dá zoom ao focar */
   }
 </style>
+
+<script>
+  type Source = { n: number; project: string | null; path: string; url: string | null };
+  type Message = { role: "user" | "assistant"; content: string };
+
+  const root = document.querySelector<HTMLElement>(".chat")!;
+  const api = root.dataset.api!;
+  const messages = root.querySelector<HTMLElement>(".messages")!;
+  const form = root.querySelector<HTMLFormElement>(".ask")!;
+  const input = form.querySelector<HTMLInputElement>("input")!;
+  const button = form.querySelector<HTMLButtonElement>("button")!;
+  const suggestions = root.querySelector<HTMLElement>(".suggestions")!;
+
+  // Celular: abrir/fechar a ficha em tela cheia.
+  const toggle = root.querySelector<HTMLButtonElement>(".chat-toggle")!;
+  function setOpen(open: boolean) {
+    root.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    document.documentElement.style.overflow = open ? "hidden" : "";
+    if (open) input.focus();
+  }
+  toggle.addEventListener("click", () => setOpen(!root.classList.contains("open")));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && root.classList.contains("open")) setOpen(false);
+  });
+  // "(ver projeto)" nas fontes: fecha o chat para mostrar o projeto na página.
+  messages.addEventListener("click", (e) => {
+    const a = (e.target as HTMLElement).closest("a");
+    if (a?.getAttribute("href")?.startsWith("#") && root.classList.contains("open")) setOpen(false);
+  });
+
+  const history: Message[] = [];
+  const MAX_HISTORY = 6; // igual ao limite da API
+
+  function addMessage(kind: "user" | "bot" | "error", text: string): HTMLElement {
+    const el = document.createElement("p");
+    el.className = `msg ${kind}`;
+    el.textContent = text;
+    messages.append(el);
+    messages.scrollTop = messages.scrollHeight;
+    return el;
+  }
+
+  /** Troca [1], [2] por links para a fonte e mostra a lista de fontes embaixo da resposta. */
+  function renderSources(el: HTMLElement, text: string, sources: Source[], cited: boolean) {
+    const byN = new Map(sources.map((s) => [s.n, s]));
+    el.textContent = "";
+    // Monta o texto pedaço por pedaço (sem innerHTML: a resposta do LLM nunca vira HTML).
+    for (const part of text.split(/(\[\d+\])/)) {
+      const m = part.match(/^\[(\d+)\]$/);
+      const s = m && cited ? byN.get(Number(m[1])) : undefined;
+      if (s?.url) {
+        const a = document.createElement("a");
+        a.href = s.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = part;
+        el.append(a);
+      } else {
+        el.append(part);
+      }
+    }
+    if (!sources.length) return;
+
+    const list = document.createElement("ul");
+    list.className = "sources";
+    list.setAttribute("aria-label", cited ? "Fontes" : "Fontes consultadas");
+    for (const s of sources) {
+      const li = document.createElement("li");
+      const label = `${cited ? `[${s.n}] ` : ""}${s.project ?? "perfil"}: ${s.path}`;
+      if (s.url) {
+        const a = document.createElement("a");
+        a.href = s.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = label;
+        li.append(a);
+      } else {
+        li.append(label);
+      }
+      // Atalho para o card do projeto na própria página.
+      if (s.project && document.getElementById(s.project)) {
+        const jump = document.createElement("a");
+        jump.href = `#${s.project}`;
+        jump.textContent = " (ver projeto)";
+        li.append(jump);
+      }
+      list.append(li);
+    }
+    messages.append(list);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  /** Lê o stream SSE do POST /chat. EventSource não serve aqui porque só faz GET. */
+  async function* readEvents(res: Response) {
+    const reader = res.body!.pipeThrough(new TextDecoderStream()).getReader();
+    let buffer = "";
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += value;
+      let end;
+      while ((end = buffer.indexOf("\n\n")) !== -1) {
+        const block = buffer.slice(0, end);
+        buffer = buffer.slice(end + 2);
+        const event = block.match(/^event: (.*)$/m)?.[1] ?? "message";
+        const data = block.match(/^data: (.*)$/m)?.[1];
+        if (data) yield { event, data: JSON.parse(data) };
+      }
+    }
+  }
+
+  async function ask(question: string) {
+    addMessage("user", question);
+    const answerEl = addMessage("bot", "…");
+    button.disabled = true;
+    input.disabled = true;
+    let text = "";
+
+    try {
+      const res = await fetch(`${api}/chat`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question, history: history.slice(-MAX_HISTORY) }),
+      });
+      if (!res.ok) {
+        // 429 (limite), 422 (validação) etc.: a API manda {"detail": ...}
+        const body = await res.json().catch(() => ({}));
+        const detail = typeof body.detail === "string" ? body.detail : `Erro ${res.status}`;
+        answerEl.remove();
+        addMessage("error", res.status === 429 ? detail : `Não consegui enviar a pergunta (${detail}).`);
+        return;
+      }
+      for await (const { event, data } of readEvents(res)) {
+        if (event === "token") {
+          text += data.text;
+          answerEl.textContent = text;
+          messages.scrollTop = messages.scrollHeight;
+        } else if (event === "done") {
+          renderSources(answerEl, text, data.sources, data.cited);
+        } else if (event === "error") {
+          answerEl.remove();
+          addMessage("error", data.message);
+          return;
+        }
+      }
+      history.push({ role: "user", content: question }, { role: "assistant", content: text });
+    } catch {
+      answerEl.remove();
+      addMessage("error", "Não consegui falar com o assistente. A API está rodando?");
+    } finally {
+      button.disabled = false;
+      input.disabled = false;
+      input.focus();
+    }
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const question = input.value.trim();
+    if (!question) return;
+    input.value = "";
+    suggestions.hidden = true;
+    ask(question);
+  });
+
+  suggestions.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>(".suggestion");
+    if (!btn || button.disabled) return;
+    suggestions.hidden = true;
+    ask(btn.textContent!.trim());
+  });
+</script>

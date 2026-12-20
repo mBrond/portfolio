@@ -1,38 +1,57 @@
 ---
-// Por enquanto os links estão fixos. No passo de dados eles vão vir de rag-data/profile/links.yaml.
+import { load } from "js-yaml";
+import linksRaw from "../../../rag-data/profile/links.yaml?raw";
+
+const data = load(linksRaw) as Record<string, string>;
+// Só os links que fazem sentido no topo, nesta ordem.
 const links = [
-  { label: "GitHub", href: "https://github.com/mBrond" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/miguel-brondani-198191226/" },
-  { label: "Lattes", href: "http://lattes.cnpq.br/2430269782747720" },
-];
+  { label: "GitHub", href: data.github },
+  { label: "LinkedIn", href: data.linkedin },
+  { label: "Lattes", href: data.lattes },
+  { label: "brondani.miguel@gmail.com ", href: data.email_publico && `mailto:${data.email_publico}` },
+].filter((l) => l.href);
 ---
 
+<!-- Cabeçalho como a folha de rosto de um artigo: rótulo, nome, função, contatos. -->
 <header class="header">
+  <p class="label">Portfólio · Ciência da Computação · UFSM</p>
+  <h1>Miguel Brondani</h1>
+  <p class="role">Software Developer</p>
   <nav class="links" aria-label="Redes">
     {links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
   </nav>
-  <div class="title">
-    <h1>Miguel Brondani</h1>
-    <p>software developer</p>
-  </div>
 </header>
 
 <style>
   .header {
     grid-area: header;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    text-align: center;
+    padding-bottom: 28px;
+    margin-bottom: 48px;
+    border-bottom: 3px double var(--ink);
+  }
+  h1 {
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    margin: 12px 0 4px;
+  }
+  .role {
+    font-style: italic;
+    color: var(--ink-soft);
+    margin: 0 0 18px;
   }
   .links {
     display: flex;
-    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
   }
-  .title {
-    text-align: center;
-    flex: 1;
-  }
-  h1, p {
-    margin: 0;
+  p { margin: 0; }
+  @media (max-width: 760px) {
+    .header { padding-bottom: 20px; margin-bottom: 32px; }
+    .role { margin-bottom: 14px; }
   }
 </style>
