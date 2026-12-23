@@ -1,13 +1,6 @@
 # Portfólio com assistente RAG
 
-Site pessoal do Miguel Brondani com um chat que responde perguntas sobre os projetos e a
-trajetória dele, **citando as fontes**: arquivos de código, READMEs e textos curados.
-
-O chat não é um LLM "solto": cada resposta é gerada a partir de trechos recuperados dos
-repositórios, e os números `[1]`, `[2]` na resposta apontam para o arquivo exato no GitHub.
-
 ## Como funciona
-
 
 | Etapa | Onde | O que faz |
 |---|---|---|
@@ -119,4 +112,3 @@ Código privado vai em `rag-data/projects/<slug>/code/`: o chat usa, mas a pasta
 - O chat só conhece o que está em `rag-data/` e nos repositórios listados lá.
 - A extração descarta arquivos com cara de credencial (`.env`, `credenciais`, `senha`...) e
   arquivos com chaves privadas, e substitui tokens conhecidos (OpenAI, Google, GitHub, AWS) por `[REMOVIDO]`.
-- A resposta do LLM nunca é inserida como HTML no site.
