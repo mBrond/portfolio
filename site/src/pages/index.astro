@@ -5,26 +5,28 @@ import About from "../components/About.astro";
 import Chat from "../components/Chat.astro";
 import ProjectIndex from "../components/ProjectIndex.astro";
 import ProjectList from "../components/ProjectList.astro";
+import { asset, apiUrl } from "../lib/site";
 ---
 
 <html lang="pt-BR">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" sizes="32x32" />
-		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="icon" type="image/svg+xml" href={asset("favicon.svg")} />
+		<link rel="icon" href={asset("favicon.ico")} sizes="32x32" />
+		<link rel="apple-touch-icon" href={asset("apple-touch-icon.png")} />
 		<meta name="theme-color" content="#f5f1e8" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Miguel Brondani</title>
 	</head>
 	<body>
-		<div class="layout">
+		<!-- Sem API configurada no build (ex.: GitHub Pages só com o site estático), o chat não aparece. -->
+		<div class:list={["layout", { "no-chat": !apiUrl }]}>
 			<Header />
 			<ProjectIndex />
 			<About />
 			<ProjectList />
-			<Chat />
+			{apiUrl && <Chat />}
 		</div>
 	</body>
 </html>

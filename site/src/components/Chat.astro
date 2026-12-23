@@ -1,7 +1,6 @@
 ---
-// Endereço da API. Em desenvolvimento é o uvicorn local; em produção, defina PUBLIC_API_URL
-// (ex.: num arquivo site/.env) com o endereço do servidor.
-const apiUrl = import.meta.env.PUBLIC_API_URL ?? "http://localhost:8000";
+import { apiUrl } from "../lib/site";
+// O index.astro só renderiza este componente quando apiUrl existe (ver lib/site.ts).
 
 const sugestoes = [
   "Quais projetos ele fez com IA?",

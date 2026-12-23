@@ -77,6 +77,16 @@ h1, h2, h3, h4 { font-weight: 500; line-height: 1.2; }
   align-items: start;
 }
 
+/* Sem chat (build sem API): o conteúdo ocupa a coluna do chat. */
+.layout.no-chat {
+  max-width: 1180px; /* sem a terceira coluna, centraliza em vez de deixar um vazio à direita */
+  grid-template-columns: 13rem minmax(0, 1fr);
+  grid-template-areas:
+    "header header"
+    "index  about"
+    "index  projects";
+}
+
 /* Tablet: o sumário sai da grade e vira menu ☰ (ver ProjectIndex). */
 @media (max-width: 1100px) {
   html { scroll-padding-top: 56px; } /* links do sumário não param embaixo da barra do topo */
@@ -88,6 +98,10 @@ h1, h2, h3, h4 { font-weight: 500; line-height: 1.2; }
       "projects chat";
     column-gap: 40px;
     padding: 64px 28px 80px;
+  }
+  .layout.no-chat {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "header" "about" "projects";
   }
 }
 
@@ -102,4 +116,5 @@ h1, h2, h3, h4 { font-weight: 500; line-height: 1.2; }
       "projects";
     padding: 64px 20px 120px; /* espaço embaixo para a barra do chat não cobrir o fim da página */
   }
+  .layout.no-chat { padding-bottom: 64px; }
 }

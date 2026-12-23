@@ -1,6 +1,7 @@
 ---
 // O título "Sobre mim" e o texto vêm do próprio bio.md.
 import { Content as Bio } from "../../../rag-data/profile/bio.md";
+import { asset } from "../lib/site";
 ---
 
 <section class="about" id="sobre">
@@ -8,7 +9,7 @@ import { Content as Bio } from "../../../rag-data/profile/bio.md";
     <Bio />
   </div>
   <figure class="photo">
-    <img class="frame" src="/foto.jpg" width="450" height="600" alt="Foto de Miguel Brondani" />
+    <img class="frame" src={asset("foto.jpg")} width="450" height="600" alt="Foto de Miguel Brondani" />
     <figcaption class="label">Fig. 1 — o autor</figcaption>
   </figure>
 </section>
